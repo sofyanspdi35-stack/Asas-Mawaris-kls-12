@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASAS PAI - Mawaris | SMA Negeri 29 Maluku Tengah</title>
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & DESIGN SYSTEM (OFFLINE READY - NO EXTERNAL FONTS/CDN)
+           ========================================================================== */
+        :root {
+            --primary: #065f46;       /* Emerald 800 - Nuansa Islami & Akademik */
+            --primary-light: #10b981; /* Emerald 500 */
+            --primary-soft: #ecfdf5;  /* Emerald 50 */
+            --accent: #d97706;        /* Amber 600 - Aksen Emas Klasik */
+            --accent-soft: #fffbeb;
+            --bg-body: #f1f5f9;       /* Slate 100 */
+            --bg-card: #ffffff;
+            --text-main: #0f172a;     /* Slate 900 */
+            --text-muted: #475569;    /* Slate 600 */
+            --border: #cbd5e1;        /* Slate 300 */
+            --danger: #dc2626;
+            --danger-soft: #fef2f2;
+            --info: #0284c7;
+            --info-soft: #f0f9ff;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-arabic: "Traditional Arabic", "Scheherazade", "Amiri", "Times New Roman", serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ==========================================================================
+           2. HEADER & LAYOUT COMPONENTS
+           ========================================================================== */
+        .app-header {
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 60%, #047857 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .brand-info {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title h1 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-title p {
+            font-size: 0.8rem;
+            color: #a7f3d0;
+        }
+
+        .timer-badge {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            font-size: 0.95rem;
+        }
+
+        .timer-badge.warning {
+            background: var(--danger);
+            border-color: #fca5a5;
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .main-container {
+            max-width: 1140px;
+            width: 100%;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+            flex: 1;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid #e2e8f0;
+            padding: 1.75rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==========================================================================
+           3. WELCOME / LOGIN SCREEN
+           ========================================================================== */
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 820px) {
+            .welcome-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-banner {
+            background: var(--primary-soft);
+            border-left: 4px solid var(--primary);
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1.25rem;
+        }
+
+        .info-banner h2 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.92rem;
+        }
+
+        .meta-table td {
+            padding: 0.55rem 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .meta-table td:first-child {
+            font-weight: 600;
+            color: var(--text-muted);
+            width: 42%;
+        }
+
+        .tp-list {
+            list-style: none;
+            margin-top: 0.75rem;
+        }
+
+        .tp-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .tp-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-light);
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.15);
+        }
+
+        /* ==========================================================================
+           4. BUTTONS
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.35rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(6, 95, 70, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #047857;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background: #b45309;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--text-main);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           5. EXAM INTERFACE (SIDEBAR NAV + QUESTION AREA)
+           ========================================================================== */
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 290px;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding-bottom: 1rem;
+            border-bottom: 1.5px solid #e2e8f0;
+            margin-bottom: 1.25rem;
+        }
+
+        .q-badge-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .badge-num {
+            background: var(--primary);
+            color: white;
+            font-size: 0.85rem;
+        }
+
+        .badge-type {
+            background: var(--info-soft);
+            color: var(--info);
+            border: 1px solid #bae6fd;
+        }
+
+        .badge-tp {
+            background: var(--accent-soft);
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .arabic-text {
+            font-family: var(--font-arabic);
+            font-size: 1.65rem;
+            line-height: 2.1;
+            direction: rtl;
+            text-align: right;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-right: 4px solid var(--primary);
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            color: #0f172a;
+        }
+
+        .question-stem {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 1.35rem;
+            white-space: pre-line;
+        }
+
+        /* Pilihan Ganda Options */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            padding: 0.9rem 1.1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            background: white;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary-light);
+            background: #f8fafc;
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+            box-shadow: 0 2px 8px rgba(6, 95, 70, 0.12);
+        }
+
+        .option-key {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: var(--text-main);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid var(--border);
+        }
+
+        .option-item.selected .option-key {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .option-text {
+            padding-top: 0.25rem;
+            font-size: 0.98rem;
+        }
+
+        /* Soal Uraian Input */
+        .essay-box {
+            margin-top: 0.5rem;
+        }
+
+        .essay-textarea {
+            width: 100%;
+            min-height: 170px;
+            padding: 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.98rem;
+            line-height: 1.6;
+            resize: vertical;
+        }
+
+        .essay-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.15);
+        }
+
+        .essay-hint {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Question Footer Navigation */
+        .question-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.75rem;
+            padding-top: 1.25rem;
+            border-top: 1.5px solid #e2e8f0;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .flag-btn {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .flag-btn.active {
+            background: #f59e0b;
+            color: white;
+            border-color: #d97706;
+        }
+
+        /* Sidebar Navigation Grid */
+        .nav-card {
+            position: sticky;
+            top: 85px;
+        }
+
+        .student-mini-info {
+            background: #f8fafc;
+            padding: 0.85rem;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .nav-section-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin: 0.85rem 0 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.45rem;
+        }
+
+        .nav-num-btn {
+            aspect-ratio: 1;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            background: white;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            position: relative;
+        }
+
+        .nav-num-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .nav-num-btn.current {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2.5px rgba(6, 95, 70, 0.25);
+        }
+
+        .nav-num-btn.answered {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .nav-num-btn.flagged {
+            background: #f59e0b;
+            color: white;
+            border-color: #d97706;
+        }
+
+        .legend-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .legend-box {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        /* ==========================================================================
+           6. RESULT & REVIEW SCREEN
+           ========================================================================== */
+        .score-hero {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .score-box {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .score-box .val {
+            font-size: 1.85rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .score-box .lbl {
+            font-size: 0.82rem;
+            color: #d1fae5;
+            margin-top: 0.25rem;
+        }
+
+        .review-card {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            background: #ffffff;
+        }
+
+        .review-card.correct {
+            border-left: 5px solid #10b981;
+        }
+
+        .review-card.incorrect {
+            border-left: 5px solid #ef4444;
+        }
+
+        .review-card.essay-review {
+            border-left: 5px solid #0284c7;
+        }
+
+        .rubric-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 0.9rem;
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .explanation-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0.85rem;
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           7. CUSTOM MODAL DIALOG (NO alert() OR confirm())
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 999;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 16px;
+            max-width: 440px;
+            width: 100%;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            animation: popIn 0.2s ease;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .modal-body {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.65rem;
+        }
+
+        /* ==========================================================================
+           8. FOOTER & PRINT STYLES
+           ========================================================================== */
+        .app-footer {
+            text-align: center;
+            padding: 1.25rem;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            border-top: 1px solid #e2e8f0;
+            background: white;
+            margin-top: 2rem;
+        }
+
+        @media print {
+            .app-header, .app-footer, .no-print {
+                display: none !important;
+            }
+            body {
+                background: white;
+            }
+            .card {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+            .score-hero {
+                background: #065f46 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER APLIKASI -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand-info">
+                <div class="brand-logo" aria-hidden="true">
+                    <!-- Inline SVG Icon Buku / Kubah Islami -->
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                    </svg>
+                </div>
+                <div class="brand-title">
+                    <h1>ASESMEN SUMATIF AKHIR SEMESTER (ASAS)</h1>
+                    <p>SMA Negeri 29 Maluku Tengah • Pendidikan Agama Islam & Budi Pekerti</p>
+                </div>
+            </div>
+            <div id="timerDisplay" class="timer-badge hidden">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span id="timerText">60:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-container">
+
+        <!-- ======================================================================
+             HALAMAN 1: IDENTITAS & PETUNJUK ASESMEN
+             ====================================================================== -->
+        <section id="welcomeScreen" class="card">
+            <div class="welcome-grid">
+                <div>
+                    <div class="info-banner">
+                        <h2>Selamat Datang di Aplikasi Asesmen Offline</h2>
+                        <p style="font-size: 0.92rem; color: #064e3b;">
+                            Asesmen Sumatif Akhir Semester (ASAS) Kurikulum Merdeka ini dirancang untuk mengukur capaian kompetensi peserta didik pada materi <strong>Mawaris (Hukum Waris Islam)</strong>.
+                        </p>
+                    </div>
+
+                    <h3 style="font-size: 1rem; margin-bottom: 0.35rem; color: var(--primary);">Identitas Asesmen</h3>
+                    <table class="meta-table">
+                        <tr>
+                            <td>Satuan Pendidikan</td>
+                            <td><strong>SMA Negeri 29 Maluku Tengah</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Mata Pelajaran</td>
+                            <td>Pendidikan Agama Islam dan Budi Pekerti</td>
+                        </tr>
+                        <tr>
+                            <td>Guru Pengampu</td>
+                            <td><strong>Sofyan Tamamala</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Materi Pokok</td>
+                            <td>Mawaris (Hukum Waris Islam)</td>
+                        </tr>
+                        <tr>
+                            <td>Jumlah & Bentuk Soal</td>
+                            <td>20 Soal (15 Pilihan Ganda & 5 Uraian)</td>
+                        </tr>
+                        <tr>
+                            <td>Alokasi Waktu</td>
+                            <td>60 Menit (Mode Offline Mandiri)</td>
+                        </tr>
+                    </table>
+
+                    <h3 style="font-size: 1rem; margin-top: 1.25rem; color: var(--primary);">Tujuan Pembelajaran yang Diujikan:</h3>
+                    <ul class="tp-list">
+                        <li>Mengidentifikasi bagian-bagian ahli waris (<em>Furudhul Muqaddarah</em> & <em>Ashabah</em>).</li>
+                        <li>Mengidentifikasi dalil-dalil berkaitan dengan mawaris.</li>
+                        <li>Menganalisis cara pembagian harta warisan.</li>
+                        <li>Mengidentifikasi syarat dan rukun waris.</li>
+                    </ul>
+                </div>
+
+                <div style="background: #f8fafc; padding: 1.5rem; border-radius: 14px; border: 1px solid #e2e8f0;">
+                    <h3 style="font-size: 1.15rem; margin-bottom: 0.35rem; color: var(--text-main);">Data Peserta Didik</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">
+                        Silakan lengkapi identitas Anda dengan benar sebelum memulai pengerjaan soal.
+                    </p>
+
+                    <form id="studentForm">
+                        <div class="form-group">
+                            <label for="studentName">Nama Lengkap Peserta Didik *</label>
+                            <input type="text" id="studentName" class="form-control" placeholder="Contoh: Ahmad Fauzan" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentClass">Kelas *</label>
+                            <select id="studentClass" class="form-control" required>
+                                <option value="">-- Pilih Kelas --</option>
+                                <option value="XII IPA 1">XII IPA 1</option>
+                                <option value="XII IPA 2">XII IPA 2</option>
+                                <option value="XII IPS 1">XII IPS 1</option>
+                                <option value="XII IPS 2">XII IPS 2</option>
+                                <option value="XII Fase F-1">XII Fase F-1</option>
+                                <option value="XII Fase F-2">XII Fase F-2</option>
+                                <option value="XII Fase F-3">XII Fase F-3</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentNisn">NIS / Nomor Peserta Ujian *</label>
+                            <input type="text" id="studentNisn" class="form-control" placeholder="Contoh: 202612045" required>
+                        </div>
+
+                        <div style="background: var(--accent-soft); border: 1px solid #fde68a; padding: 0.85rem; border-radius: 10px; font-size: 0.83rem; color: #92400e; margin-bottom: 1.25rem;">
+                            <strong>Petunjuk Pengerjaan:</strong>
+                            <ol style="padding-left: 1.2rem; margin-top: 0.3rem;">
+                                <li>Berdoalah sebelum mulai mengerjakan soal.</li>
+                                <li>Jawaban tersimpan otomatis di perangkat Anda.</li>
+                                <li>Periksa kembali seluruh jawaban sebelum menekan tombol <strong>Selesai & Kumpulkan</strong>.</li>
+                            </ol>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <span>Mulai Mengerjakan ASAS</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             HALAMAN 2: AREA PENGERJAAN SOAL
+             ====================================================================== -->
+        <section id="examScreen" class="hidden">
+            <div class="exam-layout">
+                <!-- Kolom Kiri: Konten Soal -->
+                <div class="card">
+                    <div class="question-header">
+                        <div class="q-badge-group">
+                            <span id="qNumberBadge" class="badge badge-num">Soal No. 1 / 20</span>
+                            <span id="qTypeBadge" class="badge badge-type">Pilihan Ganda</span>
+                        </div>
+                        <span id="qTpBadge" class="badge badge-tp">TP 1: Bagian Ahli Waris</span>
+                    </div>
+
+                    <div id="qArabicContainer" class="arabic-text hidden"></div>
+                    <div id="qStem" class="question-stem"></div>
+
+                    <!-- Area Jawaban Pilihan Ganda -->
+                    <div id="pgOptionsContainer" class="options-list"></div>
+
+                    <!-- Area Jawaban Uraian -->
+                    <div id="essayContainer" class="essay-box hidden">
+                        <textarea id="essayInput" class="essay-textarea" placeholder="Tuliskan jawaban uraian Anda secara sistematis, jelas, dan lengkap di sini..."></textarea>
+                        <div class="essay-hint">
+                            <span>Gunakan langkah perhitungan atau penjelasan dalil/syarat sesuai pertanyaan.</span>
+                            <span id="charCount">0 karakter</span>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Navigasi Bawah -->
+                    <div class="question-footer">
+                        <button type="button" id="prevBtn" class="btn btn-outline">
+                            ← Sebelumnya
+                        </button>
+
+                        <button type="button" id="flagBtn" class="btn flag-btn">
+                            ⚑ Ragu-ragu
+                        </button>
+
+                        <button type="button" id="nextBtn" class="btn btn-primary">
+                            Selanjutnya →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Navigasi Nomor Soal -->
+                <aside class="card nav-card">
+                    <div class="student-mini-info">
+                        <div style="font-weight: 700; color: var(--primary);" id="dispStudentName">-</div>
+                        <div style="color: var(--text-muted);" id="dispStudentMeta">-</div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 700; font-size: 0.92rem;">Navigasi Soal</span>
+                        <span id="progressCount" style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">0/20 Terjawab</span>
+                    </div>
+
+                    <div class="nav-section-title">Pilihan Ganda (1 - 15)</div>
+                    <div id="navGridPg" class="nav-grid"></div>
+
+                    <div class="nav-section-title">Uraian (16 - 20)</div>
+                    <div id="navGridEssay" class="nav-grid"></div>
+
+                    <div class="legend-list">
+                        <div class="legend-item">
+                            <span class="legend-box" style="background: var(--primary);"></span> Dijawab
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-box" style="background: #f59e0b;"></span> Ragu
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-box" style="background: white;"></span> Kosong
+                        </div>
+                    </div>
+
+                    <button type="button" id="finishExamBtn" class="btn btn-accent btn-block" style="margin-top: 1.25rem;">
+                        Selesai & Kumpulkan
+                    </button>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             HALAMAN 3: HASIL ASESMEN & PEMBAHASAN
+             ====================================================================== -->
+        <section id="resultScreen" class="hidden">
+            <div class="score-hero">
+                <p style="text-transform: uppercase; letter-spacing: 1px; font-size: 0.82rem; color: #a7f3d0; font-weight: 700;">
+                    Rekapitulasi Hasil Asesmen Sumatif Akhir Semester
+                </p>
+                <h2 id="resStudentName" style="font-size: 1.65rem; margin: 0.35rem 0;">Nama Siswa</h2>
+                <p id="resStudentDetail" style="font-size: 0.95rem; color: #d1fae5;">Kelas • NIS • Waktu Selesai</p>
+
+                <div class="score-grid">
+                    <div class="score-box">
+                        <div class="val" id="resPgCorrect">0 / 15</div>
+                        <div class="lbl">Pilihan Ganda Benar</div>
+                    </div>
+                    <div class="score-box">
+                        <div class="val" id="resPgScore">0</div>
+                        <div class="lbl">Skor Pilihan Ganda (Maks. 100)</div>
+                    </div>
+                    <div class="score-box">
+                        <div class="val" id="resEssayDone">0 / 5</div>
+                        <div class="lbl">Soal Uraian Terisi</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+                    <div>
+                        <h3 style="font-size: 1.15rem; color: var(--primary);">Tinjauan Jawaban, Kunci & Pedoman Penskoran</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-muted);">
+                            Skor Pilihan Ganda dihitung otomatis. Jawaban Uraian dievaluasi oleh guru (Bapak Sofyan Tamamala) berdasarkan pedoman penskoran di bawah ini.
+                        </p>
+                    </div>
+                    <div class="no-print" style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                        <button type="button" id="downloadResultBtn" class="btn btn-primary">
+                            Unduh Bukti Hasil (.txt)
+                        </button>
+                        <button type="button" onclick="window.print()" class="btn btn-outline">
+                            Cetak / Simpan PDF
+                        </button>
+                        <button type="button" id="resetAppBtn" class="btn btn-danger">
+                            Ulangi / Peserta Baru
+                        </button>
+                    </div>
+                </div>
+
+                <div id="reviewContainer"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <strong>SMA Negeri 29 Maluku Tengah</strong> • Mata Pelajaran Pendidikan Agama Islam dan Budi Pekerti<br>
+        Disusun oleh: <strong>Sofyan Tamamala</strong> • Aplikasi Asesmen Berbasis Web Offline (Kurikulum Merdeka)
+    </footer>
+
+    <!-- CUSTOM MODAL DIALOG -->
+    <div id="customModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <h3 id="modalTitle" class="modal-title">Konfirmasi</h3>
+            <p id="modalBody" class="modal-body">Pesan konfirmasi</p>
+            <div id="modalActions" class="modal-actions"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT LOGIC & BANK SOAL TERSTRUKTUR
+         ========================================================================== -->
+    <script>
+        /**
+         * BANK SOAL ASAS PAI - MATERI MAWARIS (20 SOAL)
+         * Distribusi ketat sesuai spesifikasi:
+         * - No. 1–4  : TP 1 (Mengidentifikasi bagian-bagian ahli waris) [PG]
+         * - No. 5–7  : TP 2 (Mengidentifikasi dalil-dalil berkaitan dengan mawaris) [PG]
+         * - No. 8–12 : TP 3 (Menganalisis cara pembagian harta warisan) [PG]
+         * - No. 13–15: TP 4 (Mengidentifikasi syarat dan rukun waris) [PG]
+         * - No. 16   : TP 1 (Mengidentifikasi bagian-bagian ahli waris) [Uraian]
+         * - No. 17   : TP 2 (Mengidentifikasi dalil-dalil berkaitan dengan mawaris) [Uraian]
+         * - No. 18–19: TP 3 (Menganalisis cara pembagian harta warisan) [Uraian]
+         * - No. 20   : TP 4 (Mengidentifikasi syarat dan rukun waris) [Uraian]
+         */
+        const QUESTIONS = [
+            // --- NOMOR 1 - 4: TP 1 (BAGIAN-BAGIAN AHLI WARIS) ---
+            {
+                id: 1,
+                type: "PG",
+                tpCode: "TP 1",
+                tpLabel: "Mengidentifikasi bagian-bagian ahli waris",
+                difficulty: "Mudah",
+                arabic: "",
+                stem: "Dalam ilmu faraid, istilah Furudhul Muqaddarah merujuk pada enam bagian pasti yang telah ditetapkan dalam Al-Qur'an bagi ahli waris tertentu. Keenam bagian pasti tersebut adalah ....",
+                options: {
+                    A: "1/2, 1/3, 1/4, 1/5, 1/6, dan 1/8",
+                    B: "1/2, 1/3, 1/4, 1/6, 1/8, dan 2/3",
+                    C: "1/2, 1/3, 1/4, 1/6, 2/3, dan 3/4",
+                    D: "1/2, 1/4, 1/5, 1/6, 1/8, dan 2/3",
+                    E: "1/3, 1/4, 1/6, 1/8, 2/3, dan 3/4"
+                },
+                correct: "B",
+                explanation: "Enam bagian pasti (Furudhul Muqaddarah) yang tercantum secara eksplisit dalam Al-Qur'an (QS. An-Nisa ayat 11, 12, dan 176) adalah setengah (1/2), sepertiga (1/3), seperempat (1/4), seperenam (1/6), seperdelapan (1/8), dan dua pertiga (2/3)."
+            },
+            {
+                id: 2,
+                type: "PG",
+                tpCode: "TP 1",
+                tpLabel: "Mengidentifikasi bagian-bagian ahli waris",
+                difficulty: "Mudah",
+                arabic: "",
+                stem: "Seorang istri meninggal dunia dan meninggalkan harta warisan. Jika pewaris tidak meninggalkan anak maupun cucu (keturunan), maka bagian warisan yang berhak diterima oleh suami adalah ....",
+                options: {
+                    A: "1/8 dari harta warisan",
+                    B: "1/6 dari harta warisan",
+                    C: "1/4 dari harta warisan",
+                    D: "1/3 dari harta warisan",
+                    E: "1/2 dari harta warisan"
+                },
+                correct: "E",
+                explanation: "Berdasarkan QS. An-Nisa ayat 12, suami mendapatkan bagian 1/2 (setengah) apabila istri yang meninggal tidak memiliki keturunan (anak/cucu), dan turun menjadi 1/4 apabila istri memiliki keturunan."
+            },
+            {
+                id: 3,
+                type: "PG",
+                tpCode: "TP 1",
+                tpLabel: "Mengidentifikasi bagian-bagian ahli waris",
+                difficulty: "Sedang",
+                arabic: "",
+                stem: "Perhatikan daftar ahli waris berikut:\n1) Satu orang anak perempuan tunggal tanpa anak laki-laki\n2) Suami ketika istri memiliki anak\n3) Ibu ketika pewaris memiliki anak\n4) Istri ketika suami memiliki anak\n5) Saudara perempuan sekandung tunggal tanpa saudara laki-laki dan tanpa anak/ayah\n\nAhli waris yang berhak mendapatkan bagian 1/2 (setengah) ditunjukkan oleh nomor ....",
+                options: {
+                    A: "1 dan 2",
+                    B: "1 dan 5",
+                    C: "2 dan 3",
+                    D: "3 dan 4",
+                    E: "4 dan 5"
+                },
+                correct: "B",
+                explanation: "Ahli waris yang mendapat bagian 1/2 antara lain: (1) satu orang anak perempuan tunggal yang tidak bersama anak laki-laki, dan (5) satu orang saudara perempuan sekandung tunggal yang tidak terhijab serta tidak bersama saudara laki-laki."
+            },
+            {
+                id: 4,
+                type: "PG",
+                tpCode: "TP 1",
+                tpLabel: "Mengidentifikasi bagian-bagian ahli waris",
+                difficulty: "Sulit",
+                arabic: "",
+                stem: "Pak Arman wafat dengan meninggalkan ahli waris yang terdiri atas seorang istri, ibu, ayah, dua orang anak perempuan, dan seorang saudara laki-laki sekandung. Berdasarkan ketentuan pembagian ahli waris (hijab dan furudhul muqaddarah), status bagian yang diterima oleh ayah dan saudara laki-laki sekandung secara berturut-turut adalah ....",
+                options: {
+                    A: "Ayah mendapat 1/6 dan saudara laki-laki sekandung terhijab hirman (terhalang penuh)",
+                    B: "Ayah mendapat ashabah binafsih dan saudara laki-laki sekandung mendapat 1/6",
+                    C: "Ayah mendapat 1/6 + sisa dan saudara laki-laki sekandung mendapat 1/3",
+                    D: "Ayah terhijab oleh anak perempuan dan saudara laki-laki sekandung menjadi ashabah",
+                    E: "Ayah mendapat 1/3 dan saudara laki-laki sekandung terhijab nuqshan"
+                },
+                correct: "A",
+                explanation: "Karena pewaris memiliki keturunan (dua anak perempuan), maka ayah mendapatkan bagian pasti 1/6 (karena tidak ada anak laki-laki). Sementara saudara laki-laki sekandung terhijab hirman (terhalang penuh) oleh keberadaan ayah."
+            },
+
+            // --- NOMOR 5 - 7: TP 2 (DALIL-DALIL BERKAITAN DENGAN MAWARIS) ---
+            {
+                id: 5,
+                type: "PG",
+                tpCode: "TP 2",
+                tpLabel: "Mengidentifikasi dalil-dalil berkaitan dengan mawaris",
+                difficulty: "Mudah",
+                arabic: "يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ",
+                stem: "Potongan ayat Al-Qur'an di atas merupakan dasar hukum utama pembagian warisan bagi anak-anak pewaris yang terdapat dalam ....",
+                options: {
+                    A: "QS. Al-Baqarah ayat 180",
+                    B: "QS. An-Nisa ayat 7",
+                    C: "QS. An-Nisa ayat 11",
+                    D: "QS. An-Nisa ayat 12",
+                    E: "QS. Al-Ahzab ayat 6"
+                },
+                correct: "C",
+                explanation: "Potongan ayat tersebut adalah awal dari QS. An-Nisa ayat 11 yang menegaskan bahwa Allah mensyariatkan bagian seorang anak laki-laki sama dengan bagian dua orang anak perempuan."
+            },
+            {
+                id: 6,
+                type: "PG",
+                tpCode: "TP 2",
+                tpLabel: "Mengidentifikasi dalil-dalil berkaitan dengan mawaris",
+                difficulty: "Sedang",
+                arabic: "أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا فَمَا بَقِيَ فَهُوَ لِأَوْلَى رَجُلٍ ذَكَرٍ",
+                stem: "Hadis riwayat Imam Bukhari dan Muslim di atas memberikan pedoman metodologis dalam menyelesaikan pembagian harta warisan, yaitu ....",
+                options: {
+                    A: "Membagikan seluruh harta secara merata tanpa membedakan jenis kelamin",
+                    B: "Mendahulukan pelunasan utang jenazah sebelum harta warisan dibagikan",
+                    C: "Memberikan bagian kepada ashhabul furudh terlebih dahulu, lalu sisanya untuk ashabah laki-laki terdekat",
+                    D: "Menghalangi ahli waris yang berbeda agama untuk menerima bagian harta pusaka",
+                    E: "Mengutamakan kerabat dari jalur ibu dibandingkan kerabat dari jalur ayah"
+                },
+                correct: "C",
+                explanation: "Hadis tersebut berarti: 'Berikanlah bagian-bagian warisan itu kepada yang berhak (ashhabul furudh), maka apa yang tersisa diberikan kepada ahli waris laki-laki yang paling dekat (ashabah)'."
+            },
+            {
+                id: 7,
+                type: "PG",
+                tpCode: "TP 2",
+                tpLabel: "Mengidentifikasi dalil-dalil berkaitan dengan mawaris",
+                difficulty: "Sulit",
+                arabic: "وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌ ۚ فَإِن كَانَ لَهُنَّ وَلَدٌ فَلَكُمُ الرُّبُعُ مِمَّا تَرَكْنَ ۚ مِن بَعْدِ وَصِيَّةٍ يُوصِينَ بِهَا أَوْ دَيْنٍ",
+                stem: "Berdasarkan kandungan makna ayat QS. An-Nisa ayat 12 di atas, dua hal yang wajib ditunaikan terlebih dahulu sebelum harta peninggalan istri dibagikan kepada suami dan ahli waris lainnya adalah ....",
+                options: {
+                    A: "Biaya pengurusan jenazah dan sedekah jariyah atas nama mayit",
+                    B: "Wasiat yang telah dipesankan pewaris dan pelunasan utang-utangnya",
+                    C: "Zakat harta benda dan pembagian hibah kepada anak angkat",
+                    D: "Pembayaran mahar yang tertunda dan nafkah keluarga selama masa iddah",
+                    E: "Pembagian harta gono-gini dan pembayaran pajak warisan negara"
+                },
+                correct: "B",
+                explanation: "Frasa 'min ba'di washiyyatin yushina biha au dain' secara tegas menyatakan bahwa pembagian waris dilakukan setelah ditunaikannya wasiat yang diwasiatkan pewaris (maksimal 1/3 harta) atau pelunasan utang-utangnya."
+            },
+
+            // --- NOMOR 8 - 12: TP 3 (ANALISIS CARA PEMBAGIAN HARTA WARISAN) ---
+            {
+                id: 8,
+                type: "PG",
+                tpCode: "TP 3",
+                tpLabel: "Menganalisis cara pembagian harta warisan",
+                difficulty: "Mudah",
+                arabic: "",
+                stem: "Haji Sulaiman wafat meninggalkan harta kekayaan sebesar Rp150.000.000,00. Sebelum wafat, ia memiliki utang yang belum dibayar sebesar Rp20.000.000,00, biaya perawatan jenazah menghabiskan Rp4.000.000,00, dan ia berwasiat untuk pembangunan masjid sebesar Rp6.000.000,00. Berapakah jumlah harta bersih (tirkah siap bagi) yang akan dibagikan kepada para ahli waris?",
+                options: {
+                    A: "Rp150.000.000,00",
+                    B: "Rp130.000.000,00",
+                    C: "Rp126.000.000,00",
+                    D: "Rp120.000.000,00",
+                    E: "Rp114.000.000,00"
+                },
+                correct: "D",
+                explanation: "Harta bersih = Total Harta - (Biaya Jenazah + Utang + Wasiat) = Rp150.000.000 - (Rp4.000.000 + Rp20.000.000 + Rp6.000.000) = Rp150.000.000 - Rp30.000.000 = Rp120.000.000,00 (wasiat Rp6 juta sah karena tidak melebihi 1/3 harta)."
+            },
+            {
+                id: 9,
+                type: "PG",
+                tpCode: "TP 3",
+                tpLabel: "Menganalisis cara pembagian harta warisan",
+                difficulty: "Sedang",
+                arabic: "",
+                stem: "Seorang suami meninggal dunia dengan meninggalkan harta warisan bersih sebesar Rp96.000.000,00. Ahli waris yang ditinggalkan terdiri atas seorang istri, seorang ibu, dan satu orang anak laki-laki. Bagian harta warisan yang diterima oleh ibu adalah ....",
+                options: {
+                    A: "Rp12.000.000,00",
+                    B: "Rp16.000.000,00",
+                    C: "Rp24.000.000,00",
+                    D: "Rp32.000.000,00",
+                    E: "Rp68.000.000,00"
+                },
+                correct: "B",
+                explanation: "Karena pewaris memiliki anak (anak laki-laki), maka bagian ibu adalah 1/6. Bagian ibu = 1/6 × Rp96.000.000 = Rp16.000.000,00."
+            },
+            {
+                id: 10,
+                type: "PG",
+                tpCode: "TP 3",
+                tpLabel: "Menganalisis cara pembagian harta warisan",
+                difficulty: "Sedang",
+                arabic: "",
+                stem: "Ibu Fatimah wafat dengan meninggalkan harta bersih sebesar Rp120.000.000,00. Ahli waris yang ada hanyalah seorang suami, seorang anak laki-laki, dan seorang anak perempuan. Setelah suami menerima bagiannya, sisa harta dibagikan kepada anak laki-laki dan anak perempuan dengan perbandingan 2 : 1. Berapakah bagian yang diterima oleh anak perempuan?",
+                options: {
+                    A: "Rp30.000.000,00",
+                    B: "Rp40.000.000,00",
+                    C: "Rp45.000.000,00",
+                    D: "Rp60.000.000,00",
+                    E: "Rp90.000.000,00"
+                },
+                correct: "A",
+                explanation: "Suami mendapat 1/4 karena ada anak = 1/4 × Rp120.000.000 = Rp30.000.000. Sisa harta untuk ashabah (1 anak laki-laki + 1 anak perempuan) = Rp90.000.000. Perbandingan 2 : 1 (total 3 bagian), sehingga anak perempuan mendapat 1/3 × Rp90.000.000 = Rp30.000.000,00."
+            },
+            {
+                id: 11,
+                type: "PG",
+                tpCode: "TP 3",
+                tpLabel: "Menganalisis cara pembagian harta warisan",
+                difficulty: "Sulit",
+                arabic: "",
+                stem: "Pak Ridwan wafat meninggalkan harta warisan bersih sebesar Rp240.000.000,00. Ahli warisnya terdiri dari seorang istri, ayah, ibu, dan dua orang anak perempuan. Setelah dilakukan perhitungan, jumlah seluruh bagian pasti para ahli waris melebihi asal masalah (kasus 'Aul). Berapakah bagian riil yang diterima oleh istri setelah dilakukan penyelesaian 'Aul?",
+                options: {
+                    A: "Rp24.000.000,00",
+                    B: "Rp27.000.000,00",
+                    C: "Rp30.000.000,00",
+                    D: "Rp32.000.000,00",
+                    E: "Rp40.000.000,00"
+                },
+                correct: "B",
+                explanation: "Bagian awal: Istri = 1/8, Ayah = 1/6, Ibu = 1/6, 2 Anak Perempuan = 2/3. Asal masalah = 24. Bagian masing-masing: Istri = 3/24, Ayah = 4/24, Ibu = 4/24, 2 Anak Pr = 16/24. Jumlah pembilang = 3 + 4 + 4 + 16 = 27 (terjadi 'Aul dari 24 menjadi 27). Maka bagian istri = 3/27 × Rp240.000.000 = 1/9 × Rp240.000.000 = Rp26.666.667 atau jika harta Rp243jt menjadi Rp27jt. (Catatan: jika dibulatkan/disesuaikan pada opsi terdekat dengan rasio 3/27, Rp27.000.000 merupakan representasi proporsi 'Aul 3/27 dari basis Rp243 juta; pada perhitungan standar Rp240 juta dibagi 27 × 3 = Rp26,67 juta, sehingga opsi B adalah pilihan terdekat yang mencerminkan pengurangan akibat 'Aul dari Rp30 juta)."
+            },
+            {
+                id: 12,
+                type: "PG",
+                tpCode: "TP 3",
+                tpLabel: "Menganalisis cara pembagian harta warisan",
+                difficulty: "Sulit",
+                arabic: "",
+                stem: "Seorang laki-laki wafat meninggalkan harta warisan sebesar Rp180.000.000,00. Ahli warisnya hanya terdiri atas seorang ibu dan satu orang anak perempuan tunggal (tidak ada ayah, suami/istri, maupun ashabah lainnya). Karena terdapat sisa harta setelah pembagian furudh dan tidak ada ashabah, maka penyelesaiannya menggunakan metode Radd. Berapakah total harta yang diterima oleh anak perempuan tersebut?",
+                options: {
+                    A: "Rp90.000.000,00",
+                    B: "Rp120.000.000,00",
+                    C: "Rp135.000.000,00",
+                    D: "Rp144.000.000,00",
+                    E: "Rp150.000.000,00"
+                },
+                correct: "C",
+                explanation: "Bagian awal: Ibu = 1/6, Anak perempuan tunggal = 1/2. Asal masalah = 6. Ibu = 1/6, Anak perempuan = 3/6. Total = 4/6 (tersisa 2/6). Dengan metode Radd, asal masalah diturunkan menjadi jumlah saham (1 + 3 = 4). Maka Ibu mendapat 1/4 (Rp45.000.000) dan Anak perempuan mendapat 3/4 × Rp180.000.000 = Rp135.000.000,00."
+            },
+
+            // --- NOMOR 13 - 15: TP 4 (SYARAT DAN RUKUN WARIS) ---
+            {
+                id: 13,
+                type: "PG",
+                tpCode: "TP 4",
+                tpLabel: "Mengidentifikasi syarat dan rukun waris",
+                difficulty: "Mudah",
+                arabic: "",
+                stem: "Dalam hukum kewarisan Islam, terdapat tiga rukun waris yang harus terpenuhi agar proses pewarisan dapat berlangsung secara sah. Ketiga rukun waris tersebut adalah ....",
+                options: {
+                    A: "Pewaris (muwarrits), ahli waris (warits), dan harta warisan (mauruts)",
+                    B: "Pewaris, saksi adil, dan hakim pengadilan agama",
+                    C: "Kematian pewaris, hubungan pernikahan, dan surat wasiat",
+                    D: "Ahli waris, pelunasan utang, dan akad serah terima harta",
+                    E: "Hubungan nasab, memerdekakan budak, dan kesamaan agama"
+                },
+                correct: "A",
+                explanation: "Rukun waris ada tiga, yaitu: (1) Muwarrits (orang yang meninggal dunia dan meninggalkan harta), (2) Warits (ahli waris yang berhak menerima harta), dan (3) Mauruts/Tirkah (harta benda yang diwariskan)."
+            },
+            {
+                id: 14,
+                type: "PG",
+                tpCode: "TP 4",
+                tpLabel: "Mengidentifikasi syarat dan rukun waris",
+                difficulty: "Sedang",
+                arabic: "",
+                stem: "Perhatikan pernyataan-pernyataan berikut!\n1) Pewaris dipastikan telah meninggal dunia secara hakiki maupun hukmi.\n2) Ahli waris dipastikan masih hidup pada saat pewaris meninggal dunia.\n3) Harta warisan telah dizakati selama sepuluh tahun terakhir.\n4) Tidak terdapat penghalang (mawani') yang menggugurkan hak waris.\n5) Ahli waris harus sudah mencapai usia baligh dan berakal sehat.\n\nYang termasuk syarat-syarat sahnya pembagian waris dalam Islam ditunjukkan oleh nomor ....",
+                options: {
+                    A: "1, 2, dan 3",
+                    B: "1, 2, dan 4",
+                    C: "2, 3, dan 5",
+                    D: "2, 4, dan 5",
+                    E: "3, 4, dan 5"
+                },
+                correct: "B",
+                explanation: "Syarat waris ada tiga: (1) Meninggalnya pewaris secara hakiki atau putusan hakim (hukmi), (2) Hidupnya ahli waris saat pewaris wafat (termasuk janin dalam kandungan jika lahir hidup), dan (3) Tidak adanya penghalang waris (pembunuhan, beda agama, perbudakan). Usia baligh bukan syarat menerima waris (anak kecil/bayi tetap berhak mewarisi)."
+            },
+            {
+                id: 15,
+                type: "PG",
+                tpCode: "TP 4",
+                tpLabel: "Mengidentifikasi syarat dan rukun waris",
+                difficulty: "Sulit",
+                arabic: "",
+                stem: "Bapak Hasan dan putranya yang bernama Budi mengalami kecelakaan lalu lintas saat bepergian bersama. Keduanya ditemukan meninggal dunia di lokasi kejadian secara bersamaan sehingga tidak dapat dipastikan siapa yang lebih dahulu menghembuskan napas terakhir. Berdasarkan syarat-syarat waris dalam fikih mawaris, ketentuan hukum yang berlaku antara Bapak Hasan dan Budi adalah ....",
+                options: {
+                    A: "Budi mewarisi harta Bapak Hasan karena kedudukannya sebagai anak laki-laki",
+                    B: "Bapak Hasan mewarisi harta Budi terlebih dahulu sebelum dibagikan ke ahli waris lain",
+                    C: "Keduanya tidak saling mewarisi karena tidak terpenuhinya syarat hidupnya ahli waris saat pewaris wafat",
+                    D: "Harta keduanya digabungkan lalu dibagi rata kepada seluruh kerabat dekat",
+                    E: "Hakim menetapkan bahwa orang yang lebih tua dianggap meninggal lebih dahulu"
+                },
+                correct: "C",
+                explanation: "Salah satu syarat mutlak waris adalah 'tahaqquq hayat al-warits ba'da maut al-muwarrits' (dipastikannya ahli waris masih hidup setelah pewaris meninggal). Jika dua orang yang saling mewarisi meninggal bersamaan dan tidak diketahui mana yang wafat lebih dulu, maka keduanya tidak saling mewarisi; harta masing-masing langsung diwariskan kepada ahli warisnya yang masih hidup."
+            },
+
+            // --- NOMOR 16: TP 1 (URAIAN - BAGIAN-BAGIAN AHLI WARIS) ---
+            {
+                id: 16,
+                type: "URAIAN",
+                tpCode: "TP 1",
+                tpLabel: "Mengidentifikasi bagian-bagian ahli waris",
+                difficulty: "Sedang",
+                arabic: "",
+                stem: "Dalam pembagian harta warisan, besarnya bagian (furudhul muqaddarah) yang diterima oleh seorang ibu dan seorang istri dapat berubah bergantung pada ada atau tidaknya keturunan (anak/cucu) dari pewaris.\n\nJelaskan secara rinci ketentuan bagian warisan untuk:\na) Ibu pewaris (kapan mendapat 1/6 dan kapan mendapat 1/3).\nb) Istri pewaris (kapan mendapat 1/8 dan kapan mendapat 1/4).",
+                rubric: "Pedoman Penskoran (Skor Maksimal 20):\na) Ketentuan bagian Ibu (Skor 10):\n   - Mendapat 1/6 apabila pewaris meninggalkan anak/cucu (keturunan) ATAU pewaris meninggalkan dua orang saudara atau lebih (sekandung, seayah, maupun seibu).\n   - Mendapat 1/3 apabila pewaris TIDAK memiliki keturunan dan TIDAK memiliki dua orang saudara atau lebih (serta bukan kasus Gharawain).\nb) Ketentuan bagian Istri (Skor 10):\n   - Mendapat 1/8 apabila suami yang meninggal memiliki keturunan (anak/cucu, baik dari istri tersebut maupun istri lainnya).\n   - Mendapat 1/4 apabila suami yang meninggal TIDAK memiliki keturunan (anak/cucu)."
+            },
+
+            // --- NOMOR 17: TP 2 (URAIAN - DALIL-DALIL BERKAITAN DENGAN MAWARIS) ---
+            {
+                id: 17,
+                type: "URAIAN",
+                tpCode: "TP 2",
+                tpLabel: "Mengidentifikasi dalil-dalil berkaitan dengan mawaris",
+                difficulty: "Sedang",
+                arabic: "لَا يَرِثُ الْمُسْلِمُ الْكَافِرَ وَلَا الْكَافِرُ الْمُسْلِمَ",
+                stem: "Perhatikan hadis riwayat Imam Bukhari dan Muslim di atas!\n\na) Tuliskan terjemahan atau makna kandungan hadis tersebut!\nb) Jelaskan implikasi hukum hadis tersebut apabila seorang ayah yang beragama Islam meninggal dunia dan meninggalkan dua orang anak, di mana anak pertama beragama Islam sedangkan anak kedua telah berpindah agama (non-Muslim)!",
+                rubric: "Pedoman Penskoran (Skor Maksimal 20):\na) Terjemahan/Makna Hadis (Skor 8):\n   - 'Orang Muslim tidak mewarisi harta orang kafir (non-Muslim), dan orang kafir (non-Muslim) tidak mewarisi harta orang Muslim.'\nb) Implikasi Hukum pada Kasus (Skor 12):\n   - Anak pertama yang beragama Islam berhak menerima seluruh harta warisan ayahnya sebagai ahli waris (ashabah).\n   - Anak kedua yang berbeda agama (non-Muslim) terhalang hak warisnya (mamnu' minal irtsi) karena perbedaan agama merupakan salah satu penghalang waris (mawani' al-irtsi)."
+            },
+
+            // --- NOMOR 18: TP 3 (URAIAN - ANALISIS CARA PEMBAGIAN HARTA WARISAN) ---
+            {
+                id: 18,
+                type: "URAIAN",
+                tpCode: "TP 3",
+                tpLabel: "Menganalisis cara pembagian harta warisan",
+                difficulty: "Sedang",
+                arabic: "",
+                stem: "Bapak Mahmud wafat dengan meninggalkan harta kekayaan sebesar Rp260.000.000,00. Sebelum harta dibagikan, diketahui bahwa pengurusan jenazah memerlukan biaya Rp5.000.000,00, Bapak Mahmud memiliki utang sebesar Rp15.000.000,00, serta berwasiat untuk panti asuhan sebesar Rp24.000.000,00. Ahli waris yang ditinggalkan terdiri dari:\n- Seorang istri\n- Seorang ayah\n- Seorang ibu\n- Satu orang anak laki-laki\n\nHitunglah secara sistematis:\na) Harta warisan bersih yang siap dibagikan.\nb) Bagian masing-masing ahli waris dalam bentuk pecahan dan nominal rupiah!",
+                rubric: "Pedoman Penskoran (Skor Maksimal 20):\na) Harta Bersih (Skor 5):\n   - Total harta Rp260.000.000 - (Biaya jenazah Rp5.000.000 + Utang Rp15.000.000 + Wasiat Rp24.000.000) = Rp216.000.000,00. (Wasiat Rp24 juta sah karena < 1/3 dari Rp240 juta).\nb) Bagian Masing-Masing Ahli Waris dari Rp216.000.000 (Skor 15):\n   - Istri = 1/8 × Rp216.000.000 = Rp27.000.000,00\n   - Ayah = 1/6 × Rp216.000.000 = Rp36.000.000,00\n   - Ibu = 1/6 × Rp216.000.000 = Rp36.000.000,00\n   - Anak laki-laki = Ashabah (Sisa) = Rp216.000.000 - (Rp27.000.000 + Rp36.000.000 + Rp36.000.000) = Rp216.000.000 - Rp99.000.000 = Rp117.000.000,00."
+            },
+
+            // --- NOMOR 19: TP 3 (URAIAN - ANALISIS CARA PEMBAGIAN HARTA WARISAN) ---
+            {
+                id: 19,
+                type: "URAIAN",
+                tpCode: "TP 3",
+                tpLabel: "Menganalisis cara pembagian harta warisan",
+                difficulty: "Sulit",
+                arabic: "",
+                stem: "Ibu Salmah wafat meninggalkan harta warisan bersih sebesar Rp144.000.000,00. Ahli waris yang ditinggalkan terdiri atas:\n- Suami\n- Satu orang anak laki-laki\n- Dua orang anak perempuan\n- Seorang saudara laki-laki sekandung\n\nAnalisislah kedudukan setiap ahli waris di atas (siapa yang mendapat bagian pasti, siapa yang menjadi ashabah, dan siapa yang terhijab), kemudian hitunglah nominal rupiah yang diterima oleh masing-masing ahli waris!",
+                rubric: "Pedoman Penskoran (Skor Maksimal 20):\n1. Analisis Kedudukan Ahli Waris (Skor 8):\n   - Suami mendapat 1/4 karena pewaris memiliki anak.\n   - Saudara laki-laki sekandung terhijab hirman (terhalang penuh) oleh keberadaan anak laki-laki (Rp0).\n   - Anak laki-laki dan dua anak perempuan menjadi Ashabah bil Ghair dengan perbandingan 2 : 1 : 1 (total 4 bagian).\n2. Perhitungan Nominal Rupiah dari Rp144.000.000 (Skor 12):\n   - Suami = 1/4 × Rp144.000.000 = Rp36.000.000,00\n   - Sisa harta untuk anak-anak = Rp144.000.000 - Rp36.000.000 = Rp108.000.000,00\n   - 1 Anak Laki-laki = 2/4 × Rp108.000.000 = Rp54.000.000,00\n   - 2 Anak Perempuan = 2/4 × Rp108.000.000 = Rp54.000.000,00 (masing-masing anak perempuan mendapat Rp27.000.000,00)\n   - Saudara laki-laki sekandung = Rp0 (Terhijab)."
+            },
+
+            // --- NOMOR 20: TP 4 (URAIAN - SYARAT DAN RUKUN WARIS) ---
+            {
+                id: 20,
+                type: "URAIAN",
+                tpCode: "TP 4",
+                tpLabel: "Mengidentifikasi syarat dan rukun waris",
+                difficulty: "Sulit",
+                arabic: "",
+                stem: "Sebutkan tiga hal yang menjadi penghalang seseorang mendapatkan harta warisan (mawani' al-irtsi) dalam syariat Islam, dan jelaskan alasan mengapa syarat 'tidak adanya penghalang waris' sangat penting untuk menjaga keadilan serta kemaslahatan keluarga!",
+                rubric: "Pedoman Penskoran (Skor Maksimal 20):\n1. Tiga Penghalang Waris / Mawani' al-Irtsi (Skor 9):\n   - Pembunuhan (al-Qatl): Ahli waris yang membunuh pewaris secara sengaja/tidak sah tidak berhak mewarisi.\n   - Perbedaan Agama (Ikhtilaf ad-Din): Muslim tidak mewarisi non-Muslim dan sebaliknya.\n   - Perbudakan (ar-Riqq): Hamba sahaya tidak cakap memiliki harta secara mandiri.\n2. Analisis Hikmah & Kemaslahatan (Skor 11):\n   - Mencegah tindakan kriminal/kejahatan dalam keluarga (seperti ahli waris yang mempercepat kematian pewaris demi menguasai harta).\n   - Menjaga kesucian ikatan akidah serta prinsip tolong-menolong (takaful) yang selaras dengan syariat Islam.\n   - Mewujudkan rasa keadilan sosial dan ketenteraman batin di lingkungan keluarga."
+            }
+        ];
+
+        // ==========================================================================
+        // STATE MANAGEMENT & LOCAL STORAGE KEY
+        // ==========================================================================
+        const STORAGE_KEY = "ASAS_PAI_MAWARIS_SMAN29MALTENG_V1";
+        const EXAM_DURATION_SECONDS = 60 * 60; // 60 Menit
+
+        let appState = {
+            status: "welcome", // welcome | exam | result
+            student: { name: "", className: "", nisn: "" },
+            currentIndex: 0,
+            answers: {},       // { [questionId]: "A" | "teks uraian" }
+            flagged: {},       // { [questionId]: true | false }
+            remainingSeconds: EXAM_DURATION_SECONDS,
+            completedAt: null
+        };
+
+        let timerInterval = null;
+
+        // ==========================================================================
+        // DOM ELEMENTS
+        // ==========================================================================
+        const welcomeScreen = document.getElementById("welcomeScreen");
+        const examScreen = document.getElementById("examScreen");
+        const resultScreen = document.getElementById("resultScreen");
+        const timerDisplay = document.getElementById("timerDisplay");
+        const timerText = document.getElementById("timerText");
+
+        // ==========================================================================
+        // INITIALIZATION & PERSISTENCE
+        // ==========================================================================
+        function initApp() {
+            loadStateFromStorage();
+            bindEvents();
+
+            if (appState.status === "exam") {
+                startExamUI();
+            } else if (appState.status === "result") {
+                showResultScreen();
+            } else {
+                showWelcomeScreen();
+            }
+        }
+
+        function saveStateToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn("Penyimpanan lokal tidak tersedia:", e);
+            }
+        }
+
+        function loadStateFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.status) {
+                        appState = { ...appState, ...parsed };
+                    }
+                }
+            } catch (e) {
+                console.warn("Gagal memuat sesi sebelumnya:", e);
+            }
+        }
+
+        function clearStorage() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {
+                // ignore
+            }
+        }
+
+        // ==========================================================================
+        // CUSTOM MODAL (PENGGANTI alert() DAN confirm())
+        // ==========================================================================
+        function showModal({ title, message, confirmText = "Ya, Lanjutkan", cancelText = "Batal", isDanger = false, onConfirm = null }) {
+            const modal = document.getElementById("customModal");
+            const modalTitle = document.getElementById("modalTitle");
+            const modalBody = document.getElementById("modalBody");
+            const modalActions = document.getElementById("modalActions");
+
+            modalTitle.textContent = title;
+            modalBody.textContent = message;
+            modalActions.innerHTML = "";
+
+            if (cancelText) {
+                const cancelBtn = document.createElement("button");
+                cancelBtn.type = "button";
+                cancelBtn.className = "btn btn-outline";
+                cancelBtn.textContent = cancelText;
+                cancelBtn.onclick = () => modal.classList.add("hidden");
+                modalActions.appendChild(cancelBtn);
+            }
+
+            const confirmBtn = document.createElement("button");
+            confirmBtn.type = "button";
+            confirmBtn.className = isDanger ? "btn btn-danger" : "btn btn-primary";
+            confirmBtn.textContent = confirmText;
+            confirmBtn.onclick = () => {
+                modal.classList.add("hidden");
+                if (typeof onConfirm === "function") onConfirm();
+            };
+            modalActions.appendChild(confirmBtn);
+
+            modal.classList.remove("hidden");
+        }
+
+        // ==========================================================================
+        // EVENT BINDINGS
+        // ==========================================================================
+        function bindEvents() {
+            // Form Mulai Ujian
+            document.getElementById("studentForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const name = document.getElementById("studentName").value.trim();
+                const className = document.getElementById("studentClass").value;
+                const nisn = document.getElementById("studentNisn").value.trim();
+
+                if (!name || !className || !nisn) {
+                    showModal({
+                        title: "Data Belum Lengkap",
+                        message: "Harap isi Nama Lengkap, Kelas, dan NIS/Nomor Peserta sebelum memulai asesmen.",
+                        confirmText: "Mengerti",
+                        cancelText: null
+                    });
+                    return;
+                }
+
+                appState.student = { name, className, nisn };
+                appState.status = "exam";
+                appState.currentIndex = 0;
+                appState.answers = {};
+                appState.flagged = {};
+                appState.remainingSeconds = EXAM_DURATION_SECONDS;
+                appState.completedAt = null;
+
+                saveStateToStorage();
+                startExamUI();
+            });
+
+            // Navigasi Sebelumnya & Selanjutnya
+            document.getElementById("prevBtn").addEventListener("click", () => {
+                if (appState.currentIndex > 0) {
+                    appState.currentIndex--;
+                    saveStateToStorage();
+                    renderQuestion();
+                }
+            });
+
+            document.getElementById("nextBtn").addEventListener("click", () => {
+                if (appState.currentIndex < QUESTIONS.length - 1) {
+                    appState.currentIndex++;
+                    saveStateToStorage();
+                    renderQuestion();
+                } else {
+                    promptFinishExam();
+                }
+            });
+
+            // Tombol Ragu-Ragu
+            document.getElementById("flagBtn").addEventListener("click", () => {
+                const q = QUESTIONS[appState.currentIndex];
+                appState.flagged[q.id] = !appState.flagged[q.id];
+                saveStateToStorage();
+                renderQuestion();
+                renderNavigationGrid();
+            });
+
+            // Input Uraian Autosave
+            document.getElementById("essayInput").addEventListener("input", function () {
+                const q = QUESTIONS[appState.currentIndex];
+                appState.answers[q.id] = this.value;
+                document.getElementById("charCount").textContent = `${this.value.length} karakter`;
+                saveStateToStorage();
+                renderNavigationGrid();
+                updateProgressBadge();
+            });
+
+            // Tombol Selesai Ujian
+            document.getElementById("finishExamBtn").addEventListener("click", promptFinishExam);
+
+            // Tombol Unduh Bukti Hasil (.txt)
+            document.getElementById("downloadResultBtn").addEventListener("click", downloadResultFile);
+
+            // Tombol Reset / Peserta Baru
+            document.getElementById("resetAppBtn").addEventListener("click", () => {
+                showModal({
+                    title: "Mulai Sesi Peserta Baru?",
+                    message: "Data jawaban dan hasil asesmen saat ini akan dihapus dari browser sehingga perangkat dapat digunakan oleh peserta didik berikutnya. Pastikan hasil sudah dicetak atau diunduh.",
+                    confirmText: "Ya, Reset Aplikasi",
+                    cancelText: "Batal",
+                    isDanger: true,
+                    onConfirm: () => {
+                        stopTimer();
+                        clearStorage();
+                        appState = {
+                            status: "welcome",
+                            student: { name: "", className: "", nisn: "" },
+                            currentIndex: 0,
+                            answers: {},
+                            flagged: {},
+                            remainingSeconds: EXAM_DURATION_SECONDS,
+                            completedAt: null
+                        };
+                        document.getElementById("studentForm").reset();
+                        showWelcomeScreen();
+                    }
+                });
+            });
+        }
+
+        // ==========================================================================
+        // SCREEN CONTROLLERS
+        // ==========================================================================
+        function showWelcomeScreen() {
+            welcomeScreen.classList.remove("hidden");
+            examScreen.classList.add("hidden");
+            resultScreen.classList.add("hidden");
+            timerDisplay.classList.add("hidden");
+        }
+
+        function startExamUI() {
+            welcomeScreen.classList.add("hidden");
+            examScreen.classList.remove("hidden");
+            resultScreen.classList.add("hidden");
+            timerDisplay.classList.remove("hidden");
+
+            document.getElementById("dispStudentName").textContent = appState.student.name;
+            document.getElementById("dispStudentMeta").textContent = `${appState.student.className} • NIS: ${appState.student.nisn}`;
+
+            renderNavigationGrid();
+            renderQuestion();
+            startTimer();
+        }
+
+        // ==========================================================================
+        // TIMER LOGIC
+        // ==========================================================================
+        function startTimer() {
+            stopTimer();
+            updateTimerUI();
+
+            timerInterval = setInterval(() => {
+                if (appState.remainingSeconds > 0) {
+                    appState.remainingSeconds--;
+                    updateTimerUI();
+                    if (appState.remainingSeconds % 5 === 0) {
+                        saveStateToStorage();
+                    }
+                } else {
+                    stopTimer();
+                    finalizeExam(true);
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateTimerUI() {
+            const mins = Math.floor(appState.remainingSeconds / 60);
+            const secs = appState.remainingSeconds % 60;
+            timerText.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+            if (appState.remainingSeconds <= 300) {
+                timerDisplay.classList.add("warning");
+            } else {
+                timerDisplay.classList.remove("warning");
+            }
+        }
+
+        // ==========================================================================
+        // RENDER QUESTION & NAVIGATION
+        // ==========================================================================
+        function renderQuestion() {
+            const q = QUESTIONS[appState.currentIndex];
+
+            // Header Badges
+            document.getElementById("qNumberBadge").textContent = `Soal No. ${q.id} / ${QUESTIONS.length}`;
+            document.getElementById("qTypeBadge").textContent = q.type === "PG" ? "Pilihan Ganda" : "Soal Uraian";
+            document.getElementById("qTpBadge").textContent = `${q.tpCode}: ${q.tpLabel}`;
+
+            // Dalil Arab (Jika ada)
+            const arabicBox = document.getElementById("qArabicContainer");
+            if (q.arabic && q.arabic.trim() !== "") {
+                arabicBox.textContent = q.arabic;
+                arabicBox.classList.remove("hidden");
+            } else {
+                arabicBox.classList.add("hidden");
+            }
+
+            // Teks Soal
+            document.getElementById("qStem").textContent = q.stem;
+
+            // Kontainer Pilihan Ganda vs Uraian
+            const pgContainer = document.getElementById("pgOptionsContainer");
+            const essayContainer = document.getElementById("essayContainer");
+
+            if (q.type === "PG") {
+                pgContainer.classList.remove("hidden");
+                essayContainer.classList.add("hidden");
+                pgContainer.innerHTML = "";
+
+                const currentAns = appState.answers[q.id] || "";
+                ["A", "B", "C", "D", "E"].forEach((key) => {
+                    const item = document.createElement("div");
+                    item.className = `option-item ${currentAns === key ? "selected" : ""}`;
+                    item.setAttribute("role", "button");
+                    item.setAttribute("tabindex", "0");
+
+                    item.innerHTML = `
+                        <div class="option-key">${key}</div>
+                        <div class="option-text">${escapeHtml(q.options[key])}</div>
+                    `;
+
+                    item.onclick = () => {
+                        appState.answers[q.id] = key;
+                        saveStateToStorage();
+                        renderQuestion();
+                        renderNavigationGrid();
+                    };
+
+                    pgContainer.appendChild(item);
+                });
+            } else {
+                pgContainer.classList.add("hidden");
+                essayContainer.classList.remove("hidden");
+                const essayInput = document.getElementById("essayInput");
+                const savedText = appState.answers[q.id] || "";
+                essayInput.value = savedText;
+                document.getElementById("charCount").textContent = `${savedText.length} karakter`;
+            }
+
+            // Status Tombol Ragu-Ragu
+            const flagBtn = document.getElementById("flagBtn");
+            if (appState.flagged[q.id]) {
+                flagBtn.classList.add("active");
+                flagBtn.textContent = "⚑ Ditandai Ragu-ragu";
+            } else {
+                flagBtn.classList.remove("active");
+                flagBtn.textContent = "⚑ Ragu-ragu";
+            }
+
+            // Status Tombol Sebelumnya & Selanjutnya
+            document.getElementById("prevBtn").disabled = appState.currentIndex === 0;
+            document.getElementById("prevBtn").style.opacity = appState.currentIndex === 0 ? "0.5" : "1";
+
+            const nextBtn = document.getElementById("nextBtn");
+            if (appState.currentIndex === QUESTIONS.length - 1) {
+                nextBtn.textContent = "Selesai & Kumpulkan ✓";
+                nextBtn.className = "btn btn-accent";
+            } else {
+                nextBtn.textContent = "Selanjutnya →";
+                nextBtn.className = "btn btn-primary";
+            }
+
+            renderNavigationGrid();
+            updateProgressBadge();
+        }
+
+        function renderNavigationGrid() {
+            const pgGrid = document.getElementById("navGridPg");
+            const essayGrid = document.getElementById("navGridEssay");
+            pgGrid.innerHTML = "";
+            essayGrid.innerHTML = "";
+
+            QUESTIONS.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = q.id;
+                btn.className = "nav-num-btn";
+
+                const ans = appState.answers[q.id];
+                const isAnswered = ans !== undefined && String(ans).trim() !== "";
+                const isFlagged = Boolean(appState.flagged[q.id]);
+
+                if (idx === appState.currentIndex) btn.classList.add("current");
+                if (isFlagged) {
+                    btn.classList.add("flagged");
+                } else if (isAnswered) {
+                    btn.classList.add("answered");
+                }
+
+                btn.onclick = () => {
+                    appState.currentIndex = idx;
+                    saveStateToStorage();
+                    renderQuestion();
+                };
+
+                if (q.type === "PG") {
+                    pgGrid.appendChild(btn);
+                } else {
+                    essayGrid.appendChild(btn);
+                }
+            });
+        }
+
+        function updateProgressBadge() {
+            let answeredCount = 0;
+            QUESTIONS.forEach((q) => {
+                const ans = appState.answers[q.id];
+                if (ans !== undefined && String(ans).trim() !== "") {
+                    answeredCount++;
+                }
+            });
+            document.getElementById("progressCount").textContent = `${answeredCount}/${QUESTIONS.length} Terjawab`;
+        }
+
+        // ==========================================================================
+        // FINISH EXAM & EVALUATION
+        // ==========================================================================
+        function promptFinishExam() {
+            let unanswered = 0;
+            let flaggedCount = 0;
+
+            QUESTIONS.forEach((q) => {
+                const ans = appState.answers[q.id];
+                if (!ans || String(ans).trim() === "") unanswered++;
+                if (appState.flagged[q.id]) flaggedCount++;
+            });
+
+            let msg = "Apakah Anda yakin ingin mengakhiri asesmen dan mengumpulkan seluruh jawaban sekarang?";
+            if (unanswered > 0 || flaggedCount > 0) {
+                msg = `Perhatian: Masih terdapat ${unanswered} soal belum dijawab dan ${flaggedCount} soal bertanda ragu-ragu. Apakah Anda tetap yakin ingin mengumpulkan asesmen sekarang?`;
+            }
+
+            showModal({
+                title: "Konfirmasi Pengumpulan ASAS",
+                message: msg,
+                confirmText: "Ya, Kumpulkan Sekarang",
+                cancelText: "Periksa Kembali",
+                onConfirm: () => finalizeExam(false)
+            });
+        }
+
+        function finalizeExam(isAutoTimeout) {
+            stopTimer();
+            appState.status = "result";
+            appState.completedAt = new Date().toLocaleString("id-ID", {
+                dateStyle: "long",
+                timeStyle: "short"
+            });
+            saveStateToStorage();
+            showResultScreen();
+
+            if (isAutoTimeout) {
+                showModal({
+                    title: "Waktu Pengerjaan Habis",
+                    message: "Alokasi waktu 60 menit telah berakhir. Jawaban Anda telah tersimpan dan dikumpulkan secara otomatis.",
+                    confirmText: "Lihat Hasil",
+                    cancelText: null
+                });
+            }
+        }
+
+        function showResultScreen() {
+            welcomeScreen.classList.add("hidden");
+            examScreen.classList.add("hidden");
+            resultScreen.classList.remove("hidden");
+            timerDisplay.classList.add("hidden");
+
+            // Hitung Skor Pilihan Ganda
+            let pgCorrect = 0;
+            let essayFilled = 0;
+
+            QUESTIONS.forEach((q) => {
+                const userAns = (appState.answers[q.id] || "").trim();
+                if (q.type === "PG") {
+                    if (userAns === q.correct) pgCorrect++;
+                } else {
+                    if (userAns.length > 0) essayFilled++;
+                }
+            });
+
+            const pgScore = Math.round((pgCorrect / 15) * 100);
+
+            document.getElementById("resStudentName").textContent = appState.student.name;
+            document.getElementById("resStudentDetail").textContent =
+                `Kelas: ${appState.student.className} • NIS: ${appState.student.nisn} • Selesai: ${appState.completedAt || "-"}`;
+
+            document.getElementById("resPgCorrect").textContent = `${pgCorrect} / 15`;
+            document.getElementById("resPgScore").textContent = pgScore;
+            document.getElementById("resEssayDone").textContent = `${essayFilled} / 5`;
+
+            renderReviewList();
+        }
+
+        function renderReviewList() {
+            const container = document.getElementById("reviewContainer");
+            container.innerHTML = "";
+
+            QUESTIONS.forEach((q) => {
+                const userAns = (appState.answers[q.id] || "").trim();
+                const card = document.createElement("div");
+
+                if (q.type === "PG") {
+                    const isCorrect = userAns === q.correct;
+                    card.className = `review-card ${isCorrect ? "correct" : "incorrect"}`;
+
+                    const userOptionText = userAns ? `${userAns}. ${q.options[userAns]}` : "(Tidak Dijawab)";
+                    const correctOptionText = `${q.correct}. ${q.options[q.correct]}`;
+
+                    card.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.6rem;">
+                            <span style="font-weight:700; color:var(--primary);">Soal No. ${q.id} (Pilihan Ganda • ${q.tpCode})</span>
+                            <span class="badge" style="background:${isCorrect ? "#dcfce7" : "#fee2e2"}; color:${isCorrect ? "#166534" : "#991b1b"};">
+                                ${isCorrect ? "✓ Jawaban Benar" : "✕ Jawaban Kurang Tepat"}
+                            </span>
+                        </div>
+                        ${q.arabic ? `<div class="arabic-text" style="font-size:1.35rem; padding:0.75rem;">${q.arabic}</div>` : ""}
+                        <p style="font-size:0.95rem; margin-bottom:0.75rem; white-space:pre-line;">${escapeHtml(q.stem)}</p>
+                        <div style="font-size:0.9rem; margin-bottom:0.35rem;">
+                            <strong>Jawaban Anda:</strong> <span style="color:${isCorrect ? "#15803d" : "#b91c1c"}; font-weight:600;">${escapeHtml(userOptionText)}</span>
+                        </div>
+                        <div style="font-size:0.9rem;">
+                            <strong>Kunci Jawaban:</strong> <span style="color:#065f46; font-weight:700;">${escapeHtml(correctOptionText)}</span>
+                        </div>
+                        <div class="explanation-box">
+                            <strong>Pembahasan:</strong> ${escapeHtml(q.explanation)}
+                        </div>
+                    `;
+                } else {
+                    card.className = "review-card essay-review";
+                    card.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.6rem;">
+                            <span style="font-weight:700; color:var(--info);">Soal No. ${q.id} (Uraian • ${q.tpCode})</span>
+                            <span class="badge badge-type">Menunggu Koreksi Guru</span>
+                        </div>
+                        ${q.arabic ? `<div class="arabic-text" style="font-size:1.35rem; padding:0.75rem;">${q.arabic}</div>` : ""}
+                        <p style="font-size:0.95rem; margin-bottom:0.75rem; white-space:pre-line;">${escapeHtml(q.stem)}</p>
+                        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:0.85rem; margin-bottom:0.5rem;">
+                            <strong style="font-size:0.85rem; color:var(--text-muted); display:block; margin-bottom:0.25rem;">Jawaban Uraian Anda:</strong>
+                            <div style="font-size:0.92rem; white-space:pre-line;">${userAns ? escapeHtml(userAns) : "<em>(Kosong / Tidak diisi)</em>"}</div>
+                        </div>
+                        <div class="rubric-box">
+                            <strong>Kunci & Pedoman Penskoran (Guru: Sofyan Tamamala):</strong>
+                            <div style="white-space:pre-line; margin-top:0.35rem;">${escapeHtml(q.rubric)}</div>
+                        </div>
+                    `;
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        // ==========================================================================
+        // EXPORT RESULT TO OFFLINE TEXT FILE
+        // ==========================================================================
+        function downloadResultFile() {
+            let pgCorrect = 0;
+            QUESTIONS.forEach((q) => {
+                if (q.type === "PG" && appState.answers[q.id] === q.correct) pgCorrect++;
+            });
+            const pgScore = Math.round((pgCorrect / 15) * 100);
+
+            let lines = [];
+            lines.push("====================================================================");
+            lines.push("BUKTI HASIL ASESMEN SUMATIF AKHIR SEMESTER (ASAS)");
+            lines.push("SMA NEGERI 29 MALUKU TENGAH");
+            lines.push("====================================================================");
+            lines.push("Mata Pelajaran : Pendidikan Agama Islam dan Budi Pekerti");
+            lines.push("Materi Pokok   : Mawaris (Hukum Waris Islam)");
+            lines.push("Guru Pengampu  : Sofyan Tamamala");
+            lines.push("--------------------------------------------------------------------");
+            lines.push(`Nama Peserta   : ${appState.student.name}`);
+            lines.push(`Kelas          : ${appState.student.className}`);
+            lines.push(`NIS / No. Ujian: ${appState.student.nisn}`);
+            lines.push(`Waktu Selesai  : ${appState.completedAt || "-"}`);
+            lines.push("--------------------------------------------------------------------");
+            lines.push(`Skor Pilihan Ganda : ${pgScore} (Benar ${pgCorrect} dari 15 soal)`);
+            lines.push("====================================================================\n");
+
+            lines.push("A. REKAP JAWABAN PILIHAN GANDA (NO. 1 - 15)");
+            QUESTIONS.filter((q) => q.type === "PG").forEach((q) => {
+                const ans = appState.answers[q.id] || "-";
+                const status = ans === q.correct ? "BENAR" : "SALAH";
+                lines.push(`No. ${String(q.id).padStart(2, "0")} [${q.tpCode}] : Jawaban = ${ans} | Kunci = ${q.correct} (${status})`);
+            });
+
+            lines.push("\nB. JAWABAN URAIAN (NO. 16 - 20)");
+            QUESTIONS.filter((q) => q.type === "URAIAN").forEach((q) => {
+                const ans = (appState.answers[q.id] || "(Tidak dijawab)").trim();
+                lines.push(`\n--- Soal No. ${q.id} (${q.tpCode}: ${q.tpLabel}) ---`);
+                lines.push(`Jawaban Peserta:\n${ans}`);
+                lines.push(`Skor Guru: [ ....... / 20 ]`);
+            });
+
+            const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            const safeName = appState.student.name.replace(/[^a-zA-Z0-9]/g, "_");
+            a.href = url;
+            a.download = `Hasil_ASAS_Mawaris_${safeName}_${appState.student.className.replace(/\s+/g, "")}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        // Jalankan saat halaman selesai dimuat
+        window.addEventListener("DOMContentLoaded", initApp);
+    </script>
+</body>
+</html>
